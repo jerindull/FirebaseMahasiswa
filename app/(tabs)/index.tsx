@@ -1,98 +1,140 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState } from "react";
+import { View, Text, TextInput, Image, Button, Alert, StyleSheet, ScrollView } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function VoteScreen() {
+  const [nama, setNama] = useState("");
+  const [nim, setNim] = useState("");
+  const [fakultas, setFakultas] = useState("");
+  const [prodi, setProdi] = useState("");
+  const [vote, setVote] = useState<string | null>(null);
 
-export default function HomeScreen() {
+  const handleVote = (kandidat: string) => {
+    // Validasi input
+    if (!nama.trim() || !nim.trim() || !fakultas.trim() || !prodi.trim()) {
+      Alert.alert("Peringatan", "Harap isi semua data (Nama, NIM, Fakultas, dan Prodi) terlebih dahulu!");
+      return;
+    }
+
+    setVote(kandidat);
+    Alert.alert(
+      "Terima kasih!",
+      Anda (${nama}, ${nim}) telah memilih ${kandidat} dari ${fakultas} - ${prodi}.
+    );
+  };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.title}>Pemilihan Ketua Himpunan</Text>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Form Data Diri */}
+      <TextInput
+        style={styles.input}
+        placeholder="Masukkan Nama Lengkap"
+        value={nama}
+        onChangeText={setNama}
+      />
+
+      <TextInput
+        style={styles.input}
+        placeholder="Masukkan NIM"
+        value={nim}
+        onChangeText={setNim}
+        keyboardType="numeric"
+      />
+
+      <TextInput
+        style={styles.input}
+        placeholder="Masukkan Fakultas"
+        value={fakultas}
+        onChangeText={setFakultas}
+      />
+
+      <TextInput
+        style={styles.input}
+        placeholder="Masukkan Program Studi"
+        value={prodi}
+        onChangeText={setProdi}
+      />
+
+      {/* Kandidat 1 */}
+      <View style={styles.card}>
+        <Image
+          source={require("../../assets/images/jerico.jpg")}
+          style={styles.image}
+        />
+        <Text style={styles.name}>Kandidat 1: Andi Pratama</Text>
+        <Button title="Vote Andi" onPress={() => handleVote("Andi Pratama")} />
+      </View>
+
+      {/* Kandidat 2 */}
+      <View style={styles.card}>
+        <Image
+          source={require("../../assets/images/hasan.jpg")}
+          style={styles.image}
+        />
+        <Text style={styles.name}>Kandidat 2: Budi Santoso</Text>
+        <Button title="Vote Budi" onPress={() => handleVote("Budi Santoso")} />
+      </View>
+
+      {vote && (
+        <Text style={styles.result}>
+          Anda telah memilih: {vote}
+        </Text>
+      )}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flexGrow: 1,
+    backgroundColor: "#f2f2f2",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 20,
   },
-  stepContainer: {
-    gap: 8,
+  title: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 20,
+    textAlign: "center",
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#aaa",
+    borderRadius: 8,
+    width: "100%",
+    padding: 10,
+    marginBottom: 12,
+    backgroundColor: "white",
+  },
+  card: {
+    backgroundColor: "white",
+    borderRadius: 10,
+    padding: 15,
+    alignItems: "center",
+    width: "100%",
+    marginBottom: 15,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 3,
+    elevation: 3,
+  },
+  image: {
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    marginBottom: 10,
+  },
+  name: {
+    fontSize: 18,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  result: {
+    marginTop: 20,
+    fontSize: 16,
+    color: "green",
+    fontWeight: "bold",
   },
 });
